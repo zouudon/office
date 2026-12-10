@@ -21,6 +21,9 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  html,body{overflow-x:hidden}
+  @supports (overflow:clip){ html,body{overflow-x:clip} }
+  @media (max-width:819px){ .page{overflow:hidden} }  /* 手機：浮水印不撐出橫向捲動 */
   body{
     min-height:100vh;min-height:100dvh;
     background:var(--bg);color:var(--ink);
