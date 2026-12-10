@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDEDED">
+<meta name="format-detection" content="telephone=no">
+<title>Office Locations｜Tron Future Tech 創未來科技</title>
+<meta name="description" content="創未來科技 新竹、台北辦公室地址與地圖導航">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='94 27 65 42'%3E%3Crect x='94' y='27' width='65' height='42' fill='%23EDEDED'/%3E%3Cpath fill='%23000' d='M 126.62 65.71 L 136.09 55.20 L 117.15 55.20 Z M 126.62 65.71'/%3E%3Cpath fill='%23000' d='M 130.55 30.80 L 122.69 30.80 C 122.23 30.80 121.80 30.99 121.49 31.33 L 97.20 58.30 L 103.80 65.64 L 115.17 53.00 L 115.17 49.29 C 115.17 48.89 115.32 48.50 115.59 48.21 L 122.21 40.86 C 122.51 40.52 122.95 40.32 123.41 40.32 L 129.83 40.32 C 130.29 40.32 130.73 40.52 131.03 40.86 L 137.65 48.21 C 137.92 48.51 138.07 48.89 138.07 49.29 L 138.07 53.00 L 138.07 53.00 L 138.07 53.01 L 149.44 65.64 L 156.04 58.30 L 131.75 31.33 C 131.44 30.99 131.01 30.80 130.55 30.80'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#EDEDED;          /* 名片底色 */
+    --ink:#000000;         /* 主文字 */
+    --ink-2:#4A4A4A;       /* 次要文字 */
+    --line:#C9C9C9;        /* 細線 */
+    --mark:#DBDBDB;        /* 浮水印 icon */
+    --accent:#0066F9;      /* 名片上的藍 */
+    --pad:clamp(22px,6.4vw,48px);
+    --font:"PingFang TC","Noto Sans TC","Heiti TC","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  body{
+    min-height:100vh;min-height:100dvh;
+    background:var(--bg);color:var(--ink);
+    font-family:var(--font);line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .page{
+    position:relative;max-width:560px;margin:0 auto;
+    min-height:100vh;min-height:100dvh;
+    padding:calc(var(--pad) + env(safe-area-inset-top)) calc(var(--pad) + env(safe-area-inset-right))
+            calc(var(--pad) + env(safe-area-inset-bottom)) calc(var(--pad) + env(safe-area-inset-left));
+    display:flex;flex-direction:column;
+  }
+  /* 浮水印 icon（呼應名片正面右上角） */
+  .watermark{
+    position:absolute;top:clamp(40px,10vw,70px);right:calc(-1 * clamp(70px,22vw,140px));
+    width:clamp(240px,74vw,420px);height:auto;color:var(--mark);
+    pointer-events:none;z-index:0;
+  }
+  .page > *:not(.watermark){position:relative;z-index:1}
+
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .wordmark{display:block;width:clamp(120px,34vw,160px);height:auto;color:var(--ink)}
+  .lang{display:flex;border:1px solid var(--ink)}
+  .lang button{
+    appearance:none;border:0;background:transparent;color:var(--ink);
+    font:600 12px/1 var(--font);letter-spacing:.12em;
+    padding:9px 12px;min-width:44px;min-height:34px;cursor:pointer;
+  }
+  .lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+  .hero{margin-top:clamp(56px,17vw,110px)}
+  .hero h1{
+    font-size:clamp(38px,11.5vw,60px);font-weight:800;line-height:1.1;letter-spacing:.04em;
+  }
+  .hero .en-title{
+    margin-top:14px;color:var(--accent);
+    font-size:clamp(13px,3.6vw,16px);font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  }
+  .hero .company{margin-top:22px;font-size:15px;color:var(--ink-2);letter-spacing:.02em}
+
+  .offices{margin-top:clamp(40px,11vw,64px);display:grid;gap:clamp(36px,9vw,48px)}
+  .office{
+    border-left:2px solid var(--accent);
+    padding-left:clamp(16px,4.6vw,22px);
+  }
+  .office .city{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .office .city strong{font-size:clamp(22px,6.2vw,26px);font-weight:700;letter-spacing:.06em}
+  .office .city span{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--ink-2);text-transform:uppercase}
+  .office address{
+    font-style:normal;margin-top:10px;
+    font-size:clamp(15px,4.2vw,17px);line-height:1.65;color:var(--ink);
+    overflow-wrap:break-word;
+  }
+  .actions{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .btn{
+    appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:0 14px;border:1px solid var(--ink);
+    font:600 15px/1 var(--font);letter-spacing:.06em;text-decoration:none;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,transform .1s;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn svg{width:16px;height:16px;flex:none}
+  .btn-copy{background:transparent;color:var(--ink)}
+  .btn-map{background:var(--ink);color:#fff}
+  .btn-copy.done{background:var(--accent);border-color:var(--accent);color:#fff}
+  @media (hover:hover){
+    .btn-copy:hover{background:var(--ink);color:#fff}
+    .btn-map:hover{background:var(--accent);border-color:var(--accent)}
+  }
+
+  footer{
+    margin-top:auto;padding-top:clamp(56px,14vw,88px);
+    display:grid;gap:18px;
+    font-size:13px;letter-spacing:.04em;color:var(--ink-2);
+  }
+  footer a{color:inherit;text-decoration:none}
+  .site-link{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    padding:20px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+    color:var(--ink)!important;-webkit-tap-highlight-color:transparent;
+  }
+  .site-text{display:grid;gap:4px}
+  .site-text small{font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--accent);text-transform:uppercase}
+  .site-text strong{font-size:clamp(17px,4.8vw,20px);font-weight:700;letter-spacing:.04em}
+  .site-link svg{width:26px;height:26px;flex:none;transition:transform .2s}
+  @media (hover:hover){ .site-link:hover svg{transform:translate(3px,-3px)} .site-link:hover strong{color:var(--accent)} }
+  .foot-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  footer .square{width:22px;height:22px;background:var(--ink);flex:none}
+
+  .toast{
+    position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
+    transform:translate(-50%,16px);opacity:0;pointer-events:none;
+    background:var(--ink);color:#fff;padding:12px 20px;font-size:14px;letter-spacing:.04em;
+    transition:opacity .2s,transform .2s;z-index:10;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* 超窄螢幕（iPhone SE 等）按鈕改直排 */
+  @media (max-width:340px){ .actions{grid-template-columns:1fr} }
+  /* 平板 / 桌機：兩個辦公室並排 */
+  @media (min-width:820px){
+    .page{max-width:1040px}
+    .offices{grid-template-columns:1fr 1fr;gap:56px}
+    .watermark{right:-60px;width:460px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <svg class="watermark" viewBox="97 30.5 59.3 35.5" fill="currentColor" aria-hidden="true"><path d="M 126.62 65.71 L 136.09 55.20 L 117.15 55.20 Z M 126.62 65.71"/><path d="M 130.55 30.80 L 122.69 30.80 C 122.23 30.80 121.80 30.99 121.49 31.33 L 97.20 58.30 L 103.80 65.64 L 115.17 53.00 L 115.17 49.29 C 115.17 48.89 115.32 48.50 115.59 48.21 L 122.21 40.86 C 122.51 40.52 122.95 40.32 123.41 40.32 L 129.83 40.32 C 130.29 40.32 130.73 40.52 131.03 40.86 L 137.65 48.21 C 137.92 48.51 138.07 48.89 138.07 49.29 L 138.07 53.00 L 138.07 53.00 L 138.07 53.01 L 149.44 65.64 L 156.04 58.30 L 131.75 31.33 C 131.44 30.99 131.01 30.80 130.55 30.80"/></svg>
+
+  <header>
+    <svg class="wordmark" viewBox="76.8 77 100.6 8.3" fill="currentColor" role="img" aria-label="TRON FUTURE"><path fill-rule="evenodd" d="M 108.67 77.18 C 109.20 77.18 109.60 77.31 109.88 77.56 C 110.16 77.82 110.37 78.16 110.53 78.60 L 112.76 83.49 C 112.80 83.58 112.86 83.66 112.94 83.72 C 113.01 83.78 113.11 83.81 113.24 83.81 C 113.38 83.81 113.5 83.77 113.57 83.69 C 113.65 83.61 113.69 83.51 113.69 83.38 L 113.69 77.32 L 115.04 77.32 L 115.04 83.44 C 115.04 83.94 114.89 84.35 114.60 84.66 C 114.31 84.96 113.87 85.12 113.29 85.12 C 113.02 85.12 112.79 85.08 112.59 85.02 C 112.39 84.96 112.22 84.86 112.07 84.74 C 111.92 84.61 111.80 84.46 111.69 84.29 C 111.59 84.11 111.50 83.92 111.42 83.70 L 109.19 78.80 C 109.10 78.58 108.94 78.48 108.72 78.48 C 108.57 78.48 108.46 78.51 108.38 78.59 C 108.30 78.67 108.26 78.78 108.26 78.92 L 108.26 84.98 L 106.92 84.98 L 106.92 78.85 C 106.92 78.35 107.07 77.95 107.35 77.64 C 107.64 77.33 108.08 77.18 108.67 77.18"/><path fill-rule="evenodd" d="M 165.39 77.32 C 165.82 77.32 166.19 77.38 166.5 77.50 C 166.80 77.63 167.06 77.80 167.26 78.00 C 167.46 78.21 167.60 78.46 167.70 78.74 C 167.79 79.01 167.84 79.31 167.84 79.61 C 167.84 79.85 167.81 80.09 167.75 80.33 C 167.69 80.57 167.59 80.79 167.47 81.00 C 167.34 81.21 167.17 81.39 166.97 81.55 C 166.76 81.71 166.52 81.83 166.22 81.91 L 168 84.98 L 166.52 84.98 L 164.91 82.25 C 164.83 82.10 164.67 82.01 164.51 82.01 L 163.07 82.01 C 162.90 82.01 162.74 81.92 162.66 81.76 L 162.13 80.73 L 165.43 80.73 C 165.62 80.73 165.78 80.70 165.92 80.64 C 166.05 80.58 166.16 80.50 166.25 80.41 C 166.33 80.31 166.39 80.19 166.43 80.07 C 166.47 79.94 166.5 79.80 166.5 79.67 C 166.5 79.39 166.41 79.16 166.24 78.96 C 166.07 78.76 165.80 78.66 165.43 78.66 L 162.53 78.66 C 162.36 78.66 162.21 78.57 162.12 78.42 L 161.48 77.32 Z M 165.39 77.32"/><path fill-rule="evenodd" d="M 134.02 77.32 L 134.02 82.44 C 134.02 82.82 134.12 83.12 134.32 83.33 C 134.51 83.53 134.84 83.64 135.28 83.64 L 136.64 83.64 C 137.07 83.64 137.39 83.53 137.59 83.33 C 137.79 83.12 137.89 82.82 137.89 82.44 L 137.89 77.32 L 139.20 77.32 L 139.20 82.54 C 139.20 83.35 139 83.96 138.58 84.37 C 138.17 84.78 137.55 84.98 136.73 84.98 L 135.12 84.98 C 133.48 84.98 132.66 84.17 132.66 82.54 L 132.66 77.32 Z M 134.02 77.32"/><path fill-rule="evenodd" d="M 153.42 77.32 L 153.42 82.44 C 153.42 82.82 153.53 83.12 153.73 83.33 C 153.92 83.53 154.25 83.64 154.69 83.64 L 156.05 83.64 C 156.48 83.64 156.79 83.53 157 83.33 C 157.20 83.12 157.30 82.82 157.30 82.44 L 157.30 77.32 L 158.61 77.32 L 158.61 82.54 C 158.61 83.35 158.41 83.96 157.99 84.37 C 157.58 84.78 156.96 84.98 156.14 84.98 L 154.53 84.98 C 152.89 84.98 152.07 84.17 152.07 82.54 L 152.07 77.32 Z M 153.42 77.32"/><path fill-rule="evenodd" d="M 90.87 77.32 C 91.30 77.32 91.67 77.38 91.98 77.50 C 92.29 77.63 92.55 77.80 92.75 78.00 C 92.94 78.21 93.09 78.46 93.19 78.74 C 93.28 79.01 93.33 79.31 93.33 79.61 C 93.33 79.85 93.30 80.09 93.24 80.33 C 93.17 80.57 93.08 80.79 92.95 81.00 C 92.82 81.21 92.66 81.39 92.46 81.55 C 92.25 81.71 92.00 81.83 91.71 81.91 L 93.48 84.98 L 92.00 84.98 L 90.40 82.25 C 90.32 82.10 90.16 82.01 90 82.01 L 88.56 82.01 C 88.39 82.01 88.23 81.92 88.14 81.76 L 87.62 80.73 L 90.92 80.73 C 91.11 80.73 91.27 80.70 91.41 80.64 C 91.54 80.58 91.65 80.50 91.73 80.41 C 91.82 80.31 91.88 80.19 91.92 80.07 C 91.96 79.94 91.98 79.80 91.98 79.67 C 91.98 79.39 91.90 79.16 91.73 78.96 C 91.56 78.76 91.29 78.66 90.92 78.66 L 88.01 78.66 C 87.85 78.66 87.69 78.57 87.61 78.42 L 86.96 77.32 Z M 90.87 77.32"/><path fill-rule="evenodd" d="M 148.16 77.32 C 148.32 77.32 148.48 77.41 148.56 77.55 L 149.21 78.66 L 146.14 78.66 L 146.14 84.81 C 146.14 84.89 146.05 84.94 145.98 84.91 C 145.65 84.76 145.28 84.76 144.95 84.91 C 144.87 84.94 144.79 84.89 144.79 84.81 L 144.79 78.66 L 142.07 78.66 L 142.07 77.32 Z M 148.16 77.32"/><path fill-rule="evenodd" d="M 83.19 77.32 C 83.36 77.32 83.51 77.41 83.60 77.55 L 84.24 78.66 L 81.17 78.66 L 81.17 84.81 C 81.17 84.89 81.09 84.94 81.02 84.91 C 80.69 84.76 80.32 84.76 79.99 84.91 C 79.91 84.94 79.83 84.89 79.83 84.81 L 79.83 78.66 L 77.10 78.66 L 77.10 77.32 Z M 83.19 77.32"/><path d="M 102.29 83.05 C 101.96 83.44 101.42 83.64 100.69 83.64 L 99.66 83.64 C 98.91 83.64 98.37 83.45 98.04 83.06 C 97.71 82.67 97.54 82.04 97.54 81.16 C 97.54 80.28 97.71 79.64 98.04 79.25 C 98.38 78.85 98.92 78.66 99.66 78.66 L 100.69 78.66 C 101.43 78.66 101.96 78.85 102.30 79.25 C 102.63 79.64 102.80 80.28 102.80 81.16 C 102.80 82.03 102.63 82.67 102.29 83.05 M 103.25 78.27 C 102.66 77.64 101.81 77.32 100.69 77.32 L 99.66 77.32 C 98.54 77.32 97.69 77.64 97.09 78.27 C 96.50 78.91 96.21 79.87 96.21 81.16 C 96.21 82.45 96.50 83.41 97.09 84.04 C 97.69 84.67 98.54 84.98 99.66 84.98 L 100.69 84.98 C 101.81 84.98 102.66 84.67 103.25 84.04 C 103.84 83.41 104.14 82.45 104.14 81.16 C 104.14 79.87 103.84 78.91 103.25 78.27"/><path fill-rule="evenodd" d="M 128.75 80.60 C 128.91 80.60 129.07 80.69 129.15 80.84 L 129.80 81.94 L 125.18 81.94 L 125.18 84.98 L 123.82 84.98 L 123.82 81.27 C 123.82 80.90 124.11 80.60 124.48 80.60 Z M 128.75 80.60"/><path fill-rule="evenodd" d="M 129.80 77.32 L 129.80 78.66 L 124.87 78.66 C 124.70 78.66 124.55 78.57 124.46 78.42 L 123.82 77.32 Z M 129.80 77.32"/><path fill-rule="evenodd" d="M 177.12 83.87 L 177.12 84.98 L 173.09 84.98 C 172.92 84.98 172.76 84.89 172.68 84.75 L 172.17 83.87 Z M 177.12 83.87"/><path fill-rule="evenodd" d="M 177.12 80.60 L 177.12 81.70 L 172.42 81.70 C 172.25 81.70 172.10 81.61 172.01 81.47 L 171.51 80.60 Z M 177.12 80.60"/><path fill-rule="evenodd" d="M 177.12 77.32 L 177.12 78.42 L 171.78 78.42 C 171.61 78.42 171.46 78.33 171.37 78.19 L 170.86 77.32 Z M 177.12 77.32"/></svg>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="zh" aria-pressed="true">中</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1 data-i18n="title">辦公室據點</h1>
+    <p class="en-title">Office Locations</p>
+    <p class="company" data-i18n="company">創未來科技股份有限公司</p>
+  </section>
+
+  <section class="offices">
+    <article class="office" data-office="hsinchu">
+      <div class="city"><strong data-i18n="hc">新竹</strong><span>Hsinchu</span></div>
+      <address data-i18n="hcAddr">新竹市公道五路三段一號9樓之D</address>
+      <div class="actions">
+        <button type="button" class="btn btn-copy" data-copy="hcAddr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg>
+          <span data-i18n="copy">複製地址</span>
+        </button>
+        <a class="btn btn-map" data-map="hsinchu" href="#">
+          <span data-i18n="map">開啟地圖</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="office" data-office="taipei">
+      <div class="city"><strong data-i18n="tp">台北</strong><span>Taipei</span></div>
+      <address data-i18n="tpAddr">台北市忠孝東路二段88號9F (905室)</address>
+      <div class="actions">
+        <button type="button" class="btn btn-copy" data-copy="tpAddr">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg>
+          <span data-i18n="copy">複製地址</span>
+        </button>
+        <a class="btn btn-map" data-map="taipei" href="#">
+          <span data-i18n="map">開啟地圖</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <a class="site-link" href="https://www.tronfuture.com/" target="_blank" rel="noopener">
+      <span class="site-text">
+        <small data-i18n="site">官方網站</small>
+        <strong>www.tronfuture.com</strong>
+      </span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+    </a>
+    <div class="foot-row">
+      <a href="tel:+88635750057,3200">TEL 03-575-0057 #3200</a>
+      <div class="square" aria-hidden="true"></div>
+    </div>
+  </footer>
+</main>
+
+<div class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* ── 地址資料：要改地址只改這裡 ───────────────── */
+  var OFFICES = {
+    hsinchu:{ q:'新竹市公道五路三段1號' },   // 地圖搜尋用（不含樓層，定位較準）
+    taipei: { q:'台北市忠孝東路二段88號' }
+  };
+  var T = {
+    zh:{
+      title:'辦公室據點', company:'創未來科技股份有限公司',
+      hc:'新竹', tp:'台北',
+      hcAddr:'新竹市公道五路三段一號9樓之D',
+      tpAddr:'台北市忠孝東路二段88號9F (905室)',
+      copy:'複製地址', map:'開啟地圖', site:'官方網站',
+      copied:'已複製地址', fail:'請長按地址手動複製'
+    },
+    en:{
+      title:'Our Offices', company:'Tron Future Tech Inc.',
+      hc:'Hsinchu', tp:'Taipei',
+      hcAddr:'9F-D, No.1, Sec.3, Gongdao 5th Rd., Hsinchu 300, Taiwan',
+      tpAddr:'Rm.905, 9F, No.88, Sec.2, Zhongxiao E. Rd., Taipei 100, Taiwan',
+      copy:'Copy', map:'Open Map', site:'Official Website',
+      copied:'Address copied', fail:'Long-press the address to copy'
+    }
+  };
+
+  var lang = /^zh/i.test(navigator.language||'') ? 'zh' : 'en';
+  var toastEl = document.querySelector('.toast'), toastTimer;
+
+  function setLang(l){
+    lang = l;
+    document.documentElement.lang = l==='zh' ? 'zh-Hant' : 'en';
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k = el.getAttribute('data-i18n'); if(T[l][k]) el.textContent = T[l][k];
+    });
+    document.querySelectorAll('.lang button').forEach(function(b){
+      b.setAttribute('aria-pressed', b.dataset.lang===l);
+    });
+  }
+
+  function toast(msg){
+    toastEl.textContent = msg; toastEl.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){toastEl.classList.remove('show')},1800);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+
+  function copy(text, btn){
+    function done(ok){
+      toast(ok ? T[lang].copied : T[lang].fail);
+      if(ok){ btn.classList.add('done'); setTimeout(function(){btn.classList.remove('done')},1200); }
+    }
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){done(true)}, function(){done(fallbackCopy(text))});
+    } else { done(fallbackCopy(text)); }
+  }
+
+  var ua = navigator.userAgent;
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  var isAndroid = /Android/i.test(ua);
+
+  /* 開啟手機「預設的地圖 App」，不指定特定地圖服務 */
+  function mapUrl(q){
+    var enc = encodeURIComponent(q);
+    if(isAndroid) return 'geo:0,0?q=' + enc;                  // Android：交給系統開預設地圖 App
+    if(isIOS)     return 'https://maps.apple.com/?q=' + enc;  // iPhone / iPad：系統內建地圖
+    return 'https://www.google.com/maps/search/?api=1&query=' + enc; // 電腦：沒有地圖 App，開網頁版地圖
+  }
+  var isMobile = isIOS || isAndroid;
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(){ copy(T[lang][btn.dataset.copy], btn); });
+  });
+  document.querySelectorAll('[data-map]').forEach(function(a){
+    a.href = mapUrl(OFFICES[a.dataset.map].q);
+    if(!isMobile){ a.target = '_blank'; a.rel = 'noopener'; } // 電腦版另開分頁，不離開本頁
+  });
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+  });
+
+  setLang(lang);
+})();
+</script>
+</body>
+</html>
